@@ -32,17 +32,17 @@ export async function GET(req: NextRequest) {
       </div>
       <div style={{ display: "flex", fontSize: 46, marginTop: 26, color: C.mute }}>{r.trader.name}</div>
       {ok ? (
-        <>
-          <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1.02, display: "flex" }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 76, letterSpacing: -3, lineHeight: 1.04, display: "flex" }}>
             Called {r.asset.name} {r.direction} {r.record.calls} {r.record.calls === 1 ? "time" : "times"}.
           </div>
-          <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1.02, display: "flex", color: (r.record.winRate ?? 0) >= 50 ? C.acc : C.red }}>
+          <div style={{ fontSize: 76, letterSpacing: -3, lineHeight: 1.04, display: "flex", color: (r.record.winRate ?? 0) >= 50 ? C.acc : C.red }}>
             Right {r.record.right}{r.record.scored !== r.record.calls ? ` of ${r.record.scored}` : ""}.
           </div>
           <div style={{ display: "flex", fontFamily: "JB", fontSize: 26, color: C.mute, marginTop: 20 }}>
             avg {pct(r.record.avgReturn)} after {r.record.window?.replace("D", " days")}{r.holding ? ` · holding now ${pct(r.holding.currentReturn)}` : ""}
           </div>
-        </>
+        </div>
       ) : (
         <div style={{ fontSize: 80, letterSpacing: -3, lineHeight: 1.05, display: "flex" }}>
           {r.status === "no_calls" ? `No receipts on ${r.asset.name} ${r.direction}.` : "No scored results yet."}

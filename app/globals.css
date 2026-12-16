@@ -142,7 +142,7 @@ button, input, select { font: inherit; color: inherit; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px dashed var(--line); border-bottom: 1.5px dashed var(--line); margin-top: 30px; }
 @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 .kpi { padding: 16px 4px; }
-.kpi span { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+.kpi > span { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
 .kpi b { font-size: 30px; letter-spacing: -0.03em; font-weight: 800; }
 .calls { width: 100%; border-collapse: collapse; margin-top: 22px; font-family: var(--mono); font-size: 13.5px; }
 .calls th { text-align: left; font-weight: 500; color: var(--mute); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 8px 6px; }
@@ -172,10 +172,10 @@ button, input, select { font: inherit; color: inherit; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 @media (max-width: 860px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
 .tile { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
-.tile span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--mute); }
+.tile > span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--mute); }
 .tile b { display: block; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.04em; font-weight: 800; line-height: 1.1; margin-top: 8px; }
 .tile.hl { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
-.tile.hl span { color: #3a4a00; }
+.tile.hl > span { color: #3a4a00; }
 .panel { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
 .panel h3 { margin: 0 0 16px; font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
