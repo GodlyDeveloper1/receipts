@@ -25,7 +25,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
     <div className="wrap" style={{ paddingTop: 56 }}>
       <span className="eyebrow">Ranked by receipts, not followers</span>
       <h1 className="h2" style={{ fontSize: "clamp(40px,7vw,88px)", marginTop: 12 }}>Leaderboard</h1>
-      <p className="lead">Calls opened in the last {PERIODS[period].label.toLowerCase()}, each measured {PERIODS[period].window.replace("D", " day").replace(/(\d+) day$/, (m, n) => (n === "1" ? "1 day" : `${n} days`))} after it was made.</p>
+      <p className="lead">{period === "all" ? "Every call on record" : `Calls opened in the last ${PERIODS[period].label}`}, each measured {PERIODS[period].window === "1D" ? "1 day" : PERIODS[period].window === "7D" ? "7 days" : "30 days"} after it was made.</p>
 
       <div className="filters">
         <div className="seg-dark">{(["7d", "30d", "all"] as Period[]).map((p) => <Link key={p} href={href({ period: p })} aria-current={p === period}>{PERIODS[p].label}</Link>)}</div>

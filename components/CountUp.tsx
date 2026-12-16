@@ -16,8 +16,8 @@ export default function CountUp({ value, decimals = 0, prefix = "", suffix = "",
       setV(0);
       fallback = window.setTimeout(() => setV(value), 1500);
       const t0 = performance.now();
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1100);
+      const tick = () => {
+        const k = Math.max(0, Math.min(1, (performance.now() - t0) / 1100));
         setV(value * (1 - Math.pow(1 - k, 3)));
         if (k < 1) raf = requestAnimationFrame(tick);
       };
