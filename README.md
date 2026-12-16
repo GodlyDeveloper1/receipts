@@ -4,13 +4,18 @@
 
 Receipts takes a trading call (an X post link, or *trader + asset + direction*) and answers in one sentence, from Centaur data:
 
-> "Peter Brandt has called Gold long 9 times. 7 were right. Average return +6.2% after 30 days. Last one: +11.0% 30 days later. Not holding it now."
+> "Peter Brandt has called Silver long 7 times. Of the 6 with a result, 2 were right. Average return −6.4% after 30 days. Last one: +9.1% 7 days later. Still holding it, +2.5% since entry."
+>
+> — a real answer from the live site, [try it](https://receipts-delta-black.vercel.app/check?trader=Peter+Brandt&asset=XAG&direction=long)
 
 Below the answer: every matching past call with date, entry, outcome and a link to the original post. If the data can't answer, Receipts says so. It never guesses and never scrapes X.
 
-**Live:** https://YOUR-DEPLOYMENT.vercel.app · **Data by [Centaur](https://centaur.io)**
+**Live:** https://receipts-delta-black.vercel.app · **Data by [Centaur](https://centaur.io)**
 
-![Check a call](docs/check.png)
+**Live share cards** (generated from real Centaur data on every request):
+
+![Check a call share card](https://receipts-delta-black.vercel.app/og/check?trader=Peter%20Brandt&asset=XAG&direction=long)
+![Trader share card](https://receipts-delta-black.vercel.app/og/trader/1225)
 
 ## Features
 
@@ -38,6 +43,8 @@ Base URL `https://api.centaur.io/v2`, header `x-api-key`. All calls are server-s
 | `GET /traders/rankings?metric&timeBasedPerformanceWindow&minPositions&startTime` | Leaderboard |
 
 **Definition of "right":** Centaur's win-rate rule — a positive return at the measurement window after the call. Receipts uses 30D when it has results, then 7D, then 1D, and always says which.
+
+**History window:** Centaur's per-call list (`/positions`) can be limited to a rolling history window on a key, while `/traders/stats` covers all accessible history. Receipts uses the stats for totals and win rates, lists every call it can, and says so on the page when older calls can't be listed one by one.
 
 **Rate limits:** Centaur's default allowance is 1,000 requests per hour per key. Every read goes through Next.js's data cache (15 min for history, 5 min for open positions, 1 h for directory lookups), and `/api/check` responses are CDN-cached, so repeated checks cost nothing.
 
@@ -67,21 +74,21 @@ Push to GitHub, import the repo in Vercel, add `CENTAUR_API_KEY`, deploy. Vercel
 ## Agent API
 
 ```bash
-curl "https://YOUR-DEPLOYMENT.vercel.app/api/check?trader=Peter%20Brandt&asset=Gold&direction=long"
+curl "https://receipts-delta-black.vercel.app/api/check?trader=Peter%20Brandt&asset=XAG&direction=long"
 # or match a post
-curl "https://YOUR-DEPLOYMENT.vercel.app/api/check?url=https://x.com/<handle>/status/<id>"
+curl "https://receipts-delta-black.vercel.app/api/check?url=https://x.com/PeterLBrandt/status/2125689147793043949"
 ```
 
 ```json
 {
   "status": "ok",
-  "sentence": "Peter Brandt has called Gold long … times. … were right. …",
-  "trader": { "id": 123, "name": "Peter Brandt", "handle": "PeterLBrandt" },
-  "asset": { "id": 45, "name": "Gold", "symbol": "XAU" },
+  "sentence": "Peter Brandt has called Silver long 7 times. Of the 6 with a result, 2 were right. …",
+  "trader": { "id": 1225, "name": "Peter Brandt", "handle": "PeterLBrandt" },
+  "asset": { "name": "Silver", "symbol": "XAG" },
   "direction": "long",
-  "record": { "calls": 0, "scored": 0, "right": 0, "winRate": 0, "avgReturn": 0, "window": "30D" },
+  "record": { "calls": 7, "scored": 6, "right": 2, "avgReturn": -6.4, "window": "30D" },
   "holding": null,
-  "calls": [{ "openAt": "…", "entry": 0, "outcome": { "window": "30D", "pct": 0, "right": true }, "source": { "url": "https://x.com/…" } }]
+  "calls": [{ "openAt": "…", "entry": 40.96, "outcome": { "window": "7D", "pct": 9.1, "right": true }, "source": { "url": "https://x.com/PeterLBrandt/status/…" } }]
 }
 ```
 
