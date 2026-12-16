@@ -58,11 +58,11 @@ npm run dev                      # http://localhost:3000
 | Name | Required | Notes |
 |---|---|---|
 | `CENTAUR_API_KEY` | yes | Server-only. Never exposed to the browser. |
-| `NEXT_PUBLIC_SITE_URL` | for prod | Your public URL, used for absolute share/OG links |
+| `SITE_URL` | no | Public URL for share/OG links. Auto-detected on Vercel. |
 
 ### Deploy
 
-Push to GitHub, import the repo in Vercel, add the two env vars, deploy. Vercel redeploys on every push.
+Push to GitHub, import the repo in Vercel, add `CENTAUR_API_KEY`, deploy. Vercel redeploys on every push.
 
 ## Agent API
 
