@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title: { default: "Receipts — did they actually call it?", template: "%s · Receipts" },
   description:
     "Someone on X just told you to long gold. Before you copy them, check their receipts: every past call, win rate and return, verified by Centaur.",
-  openGraph: { siteName: "Receipts", type: "website" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Receipts", type: "website", images: [{ url: "/og/check", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/og/check"] },
 };
 export const viewport: Viewport = { themeColor: "#0b0b0b" };
 

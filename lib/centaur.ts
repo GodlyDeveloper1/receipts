@@ -274,7 +274,8 @@ export async function resolveFromXUrl(raw: string) {
       limit: 200,
       cursor: cursor ?? undefined,
     });
-    msg = page.results.find((x) => x.id === statusId || (x.source.preview.url ?? "").includes(statusId));
+    const re = new RegExp(`/status(?:es)?/${statusId}(?:\\D|$)`);
+    msg = page.results.find((x) => x.id === statusId || re.test(x.source.preview.url ?? ""));
     if (!page.meta.hasMore || !page.meta.nextCursor) break;
     cursor = page.meta.nextCursor;
   }

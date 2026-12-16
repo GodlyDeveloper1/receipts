@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
         <span style={{ background: dirColor, color: "#000", padding: "4px 14px", borderRadius: 99 }}>{r.direction.toUpperCase()}</span>
         <span style={{ border: `1px solid ${C.line}`, padding: "4px 14px", borderRadius: 99 }}>{r.asset.symbol || r.asset.name}</span>
       </div>
-      <div style={{ fontSize: 46, marginTop: 26, color: C.mute }}>{r.trader.name}</div>
+      <div style={{ display: "flex", fontSize: 46, marginTop: 26, color: C.mute }}>{r.trader.name}</div>
       {ok ? (
         <>
           <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1.02, display: "flex" }}>
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
           <div style={{ fontSize: 88, letterSpacing: -3, lineHeight: 1.02, display: "flex", color: (r.record.winRate ?? 0) >= 50 ? C.acc : C.red }}>
             Right {r.record.right}{r.record.scored !== r.record.calls ? ` of ${r.record.scored}` : ""}.
           </div>
-          <div style={{ fontFamily: "JB", fontSize: 26, color: C.mute, marginTop: 20 }}>
+          <div style={{ display: "flex", fontFamily: "JB", fontSize: 26, color: C.mute, marginTop: 20 }}>
             avg {pct(r.record.avgReturn)} after {r.record.window?.replace("D", " days")}{r.holding ? ` · holding now ${pct(r.holding.currentReturn)}` : ""}
           </div>
         </>
