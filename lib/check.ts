@@ -39,6 +39,8 @@ export type CheckResult =
       fromPost: { url: string | null; text: string | null; writtenAt: string } | null;
       record: {
         calls: number;
+        listed?: number;
+        listedFrom?: string | null;
         scored: number;
         right: number | null;
         winRate: number | null;
@@ -86,7 +88,10 @@ export async function checkCall(input: CheckInput): Promise<CheckResult> {
 
   const name = trader.name;
   const dir = direction;
-  if (!positions.length) {
+  const ws = bestWindow(stats[0]);
+  // Centaur's stats cover all accessible history; the position list can be limited to a rolling window.
+  const total = Math.max(ws?.positionsCount ?? 0, stats[0]?.summary.timeBasedPerformances?.["1D"]?.positionsCount ?? 0, positions.length);
+  if (!total) {
     return {
       status: "no_calls",
       sentence: `Centaur has no record of ${name} calling ${asset.name} ${dir}. No receipts, so there's nothing to verify.`,
@@ -96,7 +101,6 @@ export async function checkCall(input: CheckInput): Promise<CheckResult> {
     };
   }
 
-  const ws = bestWindow(stats[0]);
   const sources = await sourcesFor(positions.slice(0, 100).map((p) => p.id)).catch(() => new Map());
 
   const calls: Call[] = positions.map((p) => {
@@ -118,7 +122,7 @@ export async function checkCall(input: CheckInput): Promise<CheckResult> {
   const lastScored = calls.find((c) => c.outcome);
   const hold = open.sort((a, b) => +new Date(b.openAt) - +new Date(a.openAt))[0];
 
-  const n = calls.length;
+  const n = total;
   const parts: string[] = [];
   parts.push(`${name} has called ${asset.name} ${dir} ${n} ${n === 1 ? "time" : "times"}.`);
   if (ws && right !== null) {
@@ -131,7 +135,7 @@ export async function checkCall(input: CheckInput): Promise<CheckResult> {
   } else {
     parts.push("None have a measurable result yet.");
   }
-  if (lastScored?.outcome) parts.push(`Last one: ${pct(lastScored.outcome.pct)} ${windowLabel(lastScored.outcome.window as never)} later.`);
+  if (lastScored?.outcome && calls.length) parts.push(`Last one: ${pct(lastScored.outcome.pct)} ${windowLabel(lastScored.outcome.window as never)} later.`);
   if (hold) parts.push(`Still holding it${hold.currentReturnPercentage !== null ? `, ${pct(hold.currentReturnPercentage)} since entry` : ""}.`);
   else parts.push("Not holding it now.");
 
@@ -141,6 +145,8 @@ export async function checkCall(input: CheckInput): Promise<CheckResult> {
     trader, asset, direction, fromPost,
     record: {
       calls: n,
+      listed: calls.length,
+      listedFrom: positions.from ?? null,
       scored,
       right,
       winRate: ws?.winRatePercentage ?? null,

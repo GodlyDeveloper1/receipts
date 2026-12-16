@@ -117,6 +117,8 @@ function Receipt({ r }: { r: Extract<CheckResult, { status: "ok" | "no_calls" }>
               ))}
             </tbody>
           </table>
+          {r.calls.length === 0 && <p className="empty">The individual calls are older than the history window Centaur returns for this key. The totals above are Centaur&apos;s all-history stats.</p>}
+          {r.calls.length > 0 && r.calls.length < r.record.calls && r.record.listedFrom && <p style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--mute)" }}>Showing the {r.calls.length} calls since {date(r.record.listedFrom)}; totals cover all {r.record.calls} in Centaur&apos;s history.</p>}
           {r.calls.length > 25 && <p style={{ fontFamily: "var(--mono)", fontSize: 12, color: "#8c877d" }}>+ {r.calls.length - 25} older calls on the trader page</p>}
         </>
       )}

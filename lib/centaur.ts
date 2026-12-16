@@ -163,7 +163,7 @@ export async function traderStats(traderIds: number[], opts: { assetId?: number;
     traderIds,
     assetIds: opts.assetId,
     direction: opts.direction,
-    startTime: ALL_TIME_START,
+    // No time bounds: Centaur stats then cover all accessible history.
   });
   return data.results;
 }
@@ -171,8 +171,8 @@ export async function traderStats(traderIds: number[], opts: { assetId?: number;
 export async function listPositions(
   traderId: number,
   opts: { assetId?: number; direction?: Direction; maxPages?: number } = {},
-): Promise<Position[]> {
-  const out: Position[] = [];
+): Promise<Position[] & { from?: string | null }> {
+  const out: Position[] & { from?: string | null } = [];
   let cursor: string | null = null;
   for (let i = 0; i < (opts.maxPages ?? 3); i++) {
     const page: Page<Position> = await get<Page<Position>>("/positions", {
@@ -184,10 +184,12 @@ export async function listPositions(
       cursor: cursor ?? undefined,
     });
     out.push(...page.results);
+    if (i === 0) out.from = (page.meta as { appliedTimeRange?: { startTime: string | null } }).appliedTimeRange?.startTime ?? null;
     if (!page.meta.hasMore || !page.meta.nextCursor) break;
     cursor = page.meta.nextCursor;
   }
-  return out.sort((a, b) => +new Date(b.openAt) - +new Date(a.openAt));
+  out.sort((a, b) => +new Date(b.openAt) - +new Date(a.openAt));
+  return out;
 }
 
 export async function openPositions(traderId: number, opts: { assetId?: number; direction?: Direction } = {}) {

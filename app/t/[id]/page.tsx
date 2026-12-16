@@ -68,7 +68,7 @@ export default async function TraderPage({ params }: { params: P }) {
 
       <div className="grid4">
         <div className="tile hl"><span>Win rate · {ws ? windowLabel(ws.window) : "—"}</span><b>{ws?.winRatePercentage != null ? <CountUp value={ws.winRatePercentage} suffix="%" /> : "—"}</b></div>
-        <div className="tile"><span>Calls tracked</span><b><CountUp value={d.total} /></b></div>
+        <div className="tile"><span>Calls tracked</span><b><CountUp value={Math.max(d.total, ws?.positionsCount ?? 0)} /></b></div>
         <div className="tile"><span>Right / scored</span><b>{right ?? "—"}<span className="muted" style={{ fontSize: "0.5em" }}>/{scored}</span></b></div>
         <div className="tile"><span>Avg return</span><b className={(ws?.averageReturnPercentage ?? 0) >= 0 ? "up" : "down"}>{ws?.averageReturnPercentage != null ? <CountUp value={ws.averageReturnPercentage} decimals={1} suffix="%" signed /> : "—"}</b></div>
       </div>
